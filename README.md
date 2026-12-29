@@ -60,7 +60,7 @@ What to do: put quotes around everything that is a text. A program that knows wh
 
 In the last large runs that was 1,000,000 values for each, 11,000,000 answers, with no difference. Every push asks 2,200,000 new ones on GitHub.
 
-`bench/files.py` looks through real files and compares the values that the tool finds with those that PyYAML finds. In 375 files it found 3,823 of 3,861, on the right lines, and none too many. What it missed stands in lists and maps that go over several lines or into each other.
+`bench/files.py` looks through real files and compares the values that the tool finds with those that PyYAML finds. In 5,920 files from other people's programs it found 89,859 of 90,097, on the right lines, and one too many. What it missed stands mostly in lists and maps within each other. The first version missed one in five; that only showed on this many files.
 
 ## Limits
 

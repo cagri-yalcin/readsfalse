@@ -75,8 +75,24 @@ e: >-
 "f g": off
 h: a NO
 `;
-  assert.deepEqual(traps(source).map((t) => `${t.line} ${t.value}`), ["2 NO", "6 1.10", "6 on", "7 0644", "8 22:22", "15 off"]);
+  assert.deepEqual(traps(source).map((t) => `${t.line} ${t.value}`), ["2 NO", "5 NO", "6 1.10", "6 on", "7 0644", "8 22:22", "15 off"]);
   assert.deepEqual(scan("x: [NO, SE]\r\ny: 1\r\n").map((v) => v.value), ["NO", "SE", "1"]);
+});
+
+test("texts of several lines", () => {
+  const source = `- help: |
+    NO
+  after: NO
+- text: one
+    NO
+- "a
+  b: NO
+  c"
+- ['a, b', 0.10, "x"]
+- !ref NO
+- last: on
+`;
+  assert.deepEqual(traps(source).map((t) => `${t.line} ${t.value}`), ["3 NO", "9 0.10", "11 on"]);
 });
 
 test("the command line", () => {

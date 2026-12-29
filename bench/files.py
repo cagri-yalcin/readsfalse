@@ -18,9 +18,14 @@ console.log(JSON.stringify(files.map((f) => [scan(f.text).map((v) => `${v.line} 
 
 
 def plain(node: yaml.Node, out: list[str]) -> list[str]:
-    """The values without quotes that stand on one line, not the keys."""
+    """The values without quotes and without a tag of their own that stand on one line, not the keys."""
     if isinstance(node, yaml.ScalarNode):
-        if node.style is None and node.value and node.start_mark.line == node.end_mark.line:
+        if (
+            node.style is None
+            and node.tag.startswith("tag:")
+            and node.value
+            and node.start_mark.line == node.end_mark.line
+        ):
             out.append(f"{node.start_mark.line + 1} {node.value}")
     elif isinstance(node, yaml.SequenceNode):
         for child in node.value:

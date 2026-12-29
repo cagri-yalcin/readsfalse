@@ -203,19 +203,21 @@ export function trap(t) {
 }
 /** The values without quotes in a file, line by line. It knows "key: value", "- value" and simple lists and maps in one line, not every form that YAML has. */
 export function scan(source) {
-  const out = [];
-  let block = -1;  // how far the key stands in whose text of several lines we are
-  source.split(/\r?\n/).forEach((line, i) => {
-    if (/^\s*(#|$)/.test(line)) return;
-    const deep = /^ */.exec(line)[0].length;
-    if (block >= 0 && deep > block) return;
+  const out = [], lines = source.split(/\r?\n/), empty = (l) => /^\s*(#|$)/.test(l), far = (l) => /^ */.exec(l)[0].length;
+  let block = -1, quote = "";  // how far the key stands in whose text of several lines we are, and the quote that has to close it
+  lines.forEach((line, i) => {
+    if (quote) { if (new RegExp(quote === '"' ? '^(?:[^"\\\\]|\\\\.)*"' : "^(?:[^']|'')*'(?!')").test(line)) quote = ""; return; }
+    if (empty(line) || (block >= 0 && far(line) > block)) return;
     block = -1;
     const m = /^((?: |- +)*)((?:"(?:[^"\\]|\\.)*"|'[^']*'|[^\s"'#&*!|>[\]{}%@`?-][^#]*?|-[^\s#][^#]*?) *:(?= |$))? *(.*?)(?: +#.*)?$/.exec(line);
     if (!m) return;
-    const value = m[3].trim();
-    if (/^(?:[&!]\S* +)*[|>][-+\d]*$/.test(value)) { block = m[1].replace(/- +$/, "").length; return; }
-    const list = /^\[([^[\]{}"'#]*)\]$/.exec(value);
-    const map = /^\{([^[\]{}#]*)\}$/.exec(value);
+    const value = m[3].trim(), dash = m[1].lastIndexOf("-"), at = m[2] ? m[1].length : dash;
+    if (at < 0 || !value) return;  // the rest of a text that began further up
+    if (/^(?:[&!]\S* +)*[|>][-+\d]*$/.test(value)) { block = at; return; }
+    if (/^"(?:[^"\\]|\\.)*$/.test(value) || /^'(?:[^']|'')*$/.test(value)) { quote = value[0]; return; }
+    const next = lines.slice(i + 1).find((l) => !/^\s*$/.test(l));
+    if (!/^[[{"'&!*]/.test(value) && next && !/^ *#/.test(next) && far(next) > at) { block = at; return; }
+    const flat = value.replace(/"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'/g, '""'), list = /^\[([^[\]{}]*)\]$/.exec(flat), map = /^\{([^[\]{}]*)\}$/.exec(flat);
     for (const v of list ? list[1].split(",").map((x) => x.trim()) : map ? map[1].split(",").map((x) => x.slice(x.indexOf(": ") + 2).trim()) : [value]) if (known(v)) out.push({ line: i + 1, value: v });
   });
   return out;
