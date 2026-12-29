@@ -1,0 +1,11 @@
+{
+  "name": "readsfalse",
+  "version": "0.1.0",
+  "description": "What does YAML make of a value without quotes? The answers of eleven libraries, and the traps in your own files.",
+  "type": "module",
+  "bin": { "readsfalse": "bin/readsfalse.mjs" },
+  "files": ["bin", "site/yaml.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

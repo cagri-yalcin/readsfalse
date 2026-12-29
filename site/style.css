@@ -1,0 +1,37 @@
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+D, U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD }
+@font-face { font-family: "Red Hat Mono"; src: url(fonts/red-hat-mono.woff2) format("woff2"); font-weight: 300 700; font-display: swap }
+:root { --coral: #ff9d85; --ink: #321017; --light: #ffe6de }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--coral); color: var(--ink); font: 18px/1.5 "Familjen Grotesk", system-ui, sans-serif; overflow-wrap: anywhere }
+code, input, textarea, .line, #found h3 { font-family: "Red Hat Mono", ui-monospace, monospace } code { font-size: .94em; font-weight: 600 }
+header, main, footer { max-width: 1160px; margin: 0 auto; padding: 0 32px }
+h1 { font-size: clamp(42px, 8.6vw, 108px); line-height: .96; letter-spacing: -.05em; font-weight: 700; margin: 0; padding-top: 52px; text-wrap: balance }
+h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin: 0 0 14px; text-wrap: balance }
+p { max-width: 68ch; margin: 0 0 14px } .lead { font-size: 20px; max-width: 62ch; margin: 24px 0 0 }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+
+form { margin-top: 42px } form > label { font-weight: 700; display: block; margin-bottom: 6px }
+.line { display: flex; align-items: center; background: #fff; font-size: 44px; font-weight: 600; padding: 0 24px } .line span { color: #7a4a50 }
+input { flex: 1; min-width: 0; height: 96px; border: 0; background: none; color: inherit; font-size: inherit; font-weight: 700; padding: 0 0 0 .6em; margin: 0 } input:focus { outline: none } .line:focus-within { outline: 3px solid var(--ink); outline-offset: 3px }
+.try { max-width: none; margin: 14px 0 0 }
+button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px solid var(--ink); padding: 0 2px; margin: 0 0 8px 14px; cursor: pointer } button:hover { background: var(--ink); color: #fff }
+
+.first { margin-top: 38px } .first h2 { font-size: 46px; margin-bottom: 20px }
+#found section { margin: 0; display: grid; grid-template-columns: 300px 1fr; gap: 6px 28px; background: var(--ink); color: #fff; padding: 20px 24px 18px } #found section + section { border-top: 2px solid var(--coral) }
+#found h3 { margin: 0; font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em } #found .kept { background: var(--light); color: var(--ink) }
+#found ul { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px } #found li { font-size: 16px; line-height: 1.35 } #found b { display: block; font-size: 19px; letter-spacing: -.01em }
+#fix { margin-top: 18px; font-size: 20px } #fix code { background: #fff; padding: 2px 8px }
+
+textarea { width: 100%; display: block; border: 0; background: #fff; color: inherit; font-size: 17px; line-height: 1.5; padding: 16px 20px; resize: vertical; margin-bottom: 16px }
+#count { font-weight: 700; font-size: 20px } #traps { list-style: none; margin: 0; padding: 0 } #traps li { display: grid; grid-template-columns: 90px minmax(120px, 240px) 1fr; gap: 4px 16px; padding: 8px 0; border-top: 1px solid #a3564a }
+section { margin-top: 68px } main > section > ul:not(#traps) { padding-left: 22px; max-width: 78ch; margin: 0 0 16px } main > section > ul:not(#traps) > li { margin-bottom: 9px }
+footer { padding-top: 60px; padding-bottom: 44px; font-size: 16px } footer p { max-width: none }
+
+@media (max-width: 860px) {
+  h1 { padding-top: 34px } form { margin-top: 28px } .first h2 { font-size: 32px } .line { font-size: 25px; padding: 0 14px } input { height: 66px }
+  #found section { grid-template-columns: minmax(0, 1fr); padding: 14px 16px } #found h3 { font-size: 29px } #found ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) }
+  #traps li { grid-template-columns: 64px minmax(0, 1fr) } #traps li span:last-child { grid-column: 2 }
+}
+@media (max-width: 420px) { body { font-size: 17px } header, main, footer { padding-left: 18px; padding-right: 18px } button { margin: 0 14px 8px 0 } h2 { font-size: 29px } textarea { font-size: 15px; padding: 12px } }

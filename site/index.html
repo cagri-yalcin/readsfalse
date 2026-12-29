@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadsFalse: what does YAML make of your value?</title>
+<meta name="description" content="Write NO for Norway into a YAML file and some programs read false. 22:22 becomes 1342, 1.10 becomes 1.1. See what eleven libraries read, and find such values in your own file.">
+<meta property="og:title" content="You wrote NO. The program reads false.">
+<meta property="og:description" content="See what eleven YAML libraries read when a value has no quotes, and find the traps in your own file.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/readsfalse/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/readsfalse/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23ff9d85'/%3E%3Cpath d='M3 3h3v4H3zM10 3h3v4h-3z' fill='%23321017'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>You wrote NO. The program reads false.</h1>
+  <p class="lead">In a YAML file, a value without quotes is not always the text that stands there. <code>NO</code> is Norway for you and “no” for some programs. Which ones, depends on the library behind them.</p>
+</header>
+<main>
+  <form id="ask">
+    <label for="value">A value without quotes</label>
+    <div class="line"><span aria-hidden="true">country:</span><input id="value" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+    <p class="try">Or try
+      <button type="button" data-v="22:22"><code>22:22</code></button>
+      <button type="button" data-v="1.10"><code>1.10</code></button>
+      <button type="button" data-v="0644"><code>0644</code></button>
+      <button type="button" data-v="on"><code>on</code></button>
+      <button type="button" data-v="12e4567"><code>12e4567</code></button>
+      <button type="button" data-v="2026-12-29"><code>2026-12-29</code></button>
+    </p>
+  </form>
+  <section class="first" aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <div id="found"></div>
+    <p id="fix"></p>
+  </section>
+  <noscript><p>This page reads the values in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="own">
+    <h2 id="own">Look through your own file</h2>
+    <p><label for="file">Paste a YAML file.</label> The page lists the values that need quotes. Nothing is sent anywhere.</p>
+    <textarea id="file" rows="9" spellcheck="false"></textarea>
+    <p id="count" aria-live="polite"></p>
+    <ul id="traps"></ul>
+  </section>
+
+  <section aria-labelledby="when">
+    <h2 id="when">When does it matter?</h2>
+    <ul>
+      <li><strong>Versions.</strong> <code>3.10</code> is the number 3.1 for all eleven, so a build may ask for the wrong Python.</li>
+      <li><strong>File rights.</strong> <code>0644</code> is 420 for some, which is the right one, and 644 for others, which means other rights.</li>
+      <li><strong>Ports and times.</strong> <code>22:22</code> can be 1342: 22 times 60, plus 22.</li>
+      <li><strong>Short ids.</strong> A commit such as <code>12e4567</code> can be the number infinity.</li>
+      <li><strong>Lists of countries, people or answers.</strong> <code>NO</code>, <code>on</code>, <code>Null</code>.</li>
+    </ul>
+    <p><strong>Put quotes around everything that is a text.</strong> A program that knows which type it needs may put a value right by itself; do not count on it.</p>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>The eleven libraries got millions of random values, and this page has to read the same as each of them. <a href="https://github.com/cagri-yalcin/readsfalse#how-it-is-checked">See how it is checked</a>, or <a href="https://github.com/cagri-yalcin/readsfalse">use it from the command line</a>.</p>
+  </section>
+</main>
+<footer><p>ReadsFalse is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
