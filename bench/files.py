@@ -12,8 +12,8 @@ import sys
 import yaml
 
 HERE = pathlib.Path(__file__).parent
-SCAN = """import { scan, known } from "%s";
-const files = JSON.parse(require("fs").readFileSync(0, "utf8"));
+SCAN = """import { readFileSync } from "node:fs"; import { scan, known } from "%s";
+const files = JSON.parse(readFileSync(0, "utf8"));
 console.log(JSON.stringify(files.map((f) => [scan(f.text).map((v) => `${v.line} ${v.value}`), f.real.filter((r) => known(r.slice(r.indexOf(" ") + 1)))])));"""
 
 
@@ -37,13 +37,11 @@ for folder in sys.argv[1:]:
         try:
             text = path.read_text()
             real = [r for d in yaml.compose_all(text, yaml.SafeLoader) for r in plain(d, []) if d]
-        except (yaml.YAMLError, UnicodeDecodeError, OSError):
+        except (yaml.YAMLError, ValueError, RecursionError, OSError):
             continue
         if not re.search(r"[*&]\w", text) and len(text) < 200_000:  # an alias is found twice
             files.append({"name": str(path), "text": text, "real": real})
-script = SCAN.replace("%s", (HERE.parent / "site" / "yaml.js").resolve().as_uri()).replace(
-    'require("fs").readFileSync', 'process.getBuiltinModule("fs").readFileSync'
-)
+script = SCAN.replace("%s", (HERE.parent / "site" / "yaml.js").resolve().as_uri())
 done = subprocess.run(
     ["node", "--input-type=module", "-e", script], input=json.dumps(files), capture_output=True, text=True, check=True
 )

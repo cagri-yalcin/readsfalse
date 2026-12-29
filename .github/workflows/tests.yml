@@ -46,7 +46,7 @@ jobs:
       - name: Random values, new ones on every push
         run: node bench/engine.mjs 200000 "$GITHUB_RUN_NUMBER"
       - name: The YAML files that are on this machine anyway
-        run: build/py/bin/python bench/files.py /usr/share /usr/lib /usr/local /opt . 2>/dev/null
+        run: build/py/bin/python bench/files.py /usr/share /usr/lib /usr/local /opt .
 
   page:
     name: the page in Chromium
